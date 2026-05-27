@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>刀盾狗 P5 Public Alpha 反馈</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #111214;
+      color: #f2f2f2;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(10, 11, 13, 0.76), rgba(10, 11, 13, 0.9)),
+        url("index.png") center / cover no-repeat fixed;
+    }
+    main {
+      width: min(880px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+    }
+    p {
+      line-height: 1.7;
+      color: #dedede;
+    }
+    form {
+      margin-top: 24px;
+      display: grid;
+      gap: 18px;
+      padding: 24px;
+      background: rgba(18, 20, 24, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    fieldset {
+      margin: 0;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    legend {
+      padding: 0 8px;
+      font-weight: 700;
+    }
+    label {
+      display: grid;
+      gap: 7px;
+      margin: 12px 0;
+      color: #f6f6f6;
+      font-size: 15px;
+    }
+    .inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin: 10px 0 2px;
+    }
+    .inline label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+    }
+    input,
+    select,
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font: inherit;
+    }
+    input[type="radio"] {
+      width: auto;
+      min-height: auto;
+    }
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+    button {
+      min-height: 46px;
+      border: 0;
+      background: #f2f2f2;
+      color: #111214;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hint {
+      margin: 0;
+      font-size: 14px;
+      color: #c8c8c8;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>刀盾狗 P5 Public Alpha 反馈</h1>
+    <p>请先不要看额外说明，打开 Web 链接完成或结束第一局，然后填写本页。如果卡住，也请记录卡住的位置、设备、浏览器和截图 / 录屏。</p>
+    <p>GitHub Pages 只能托管静态网页，不会自动收表单。填写后请点击“复制反馈内容”，把内容发给测试组织者。</p>
+
+    <form id="feedback-form" name="p5-public-alpha-feedback">
+      <fieldset>
+        <legend>玩家与设备</legend>
+        <label>玩家代号
+          <input name="player_code" required autocomplete="off">
+        </label>
+        <label>是否第一次玩《刀盾狗》
+          <select name="first_time_player" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </label>
+        <label>设备
+          <input name="device" required placeholder="例如 MacBook、Windows 台式机">
+        </label>
+        <label>系统
+          <input name="system" required placeholder="例如 macOS、Windows 11">
+        </label>
+        <label>浏览器
+          <input name="browser" required placeholder="例如 Chrome、Edge、Safari">
+        </label>
+        <label>是否有开发者解释
+          <select name="developer_explanation" required>
+            <option value="">请选择</option>
+            <option>无</option>
+            <option>有</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>启动与第一局</legend>
+        <label>是否能打开页面
+          <select name="can_open_page" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </label>
+        <label>是否能成功开始游戏
+          <select name="can_start_game" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </label>
+        <label>第一局结果
+          <select name="first_run_result" required>
+            <option value="">请选择</option>
+            <option>10 波胜利</option>
+            <option>死亡</option>
+            <option>主动退出</option>
+            <option>阻塞</option>
+          </select>
+        </label>
+        <label>到达波次
+          <input name="reached_wave" type="number" min="0" max="10" required placeholder="未进战斗填 0">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>理解度</legend>
+        <label>是否理解移动
+          <select name="understand_movement" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+            <option>不确定</option>
+          </select>
+        </label>
+        <label>是否理解自动武器
+          <select name="understand_auto_weapon" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+            <option>不确定</option>
+          </select>
+        </label>
+        <label>是否理解升级三选一
+          <select name="understand_upgrade_choices" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+            <option>未遇到</option>
+            <option>不确定</option>
+          </select>
+        </label>
+        <label>是否理解 Shop
+          <select name="understand_shop" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+            <option>未遇到</option>
+            <option>不确定</option>
+          </select>
+        </label>
+        <label>是否找到反馈入口
+          <select name="found_feedback_entry" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>感受与问题</legend>
+        <label>10 波时长感受
+          <select name="run_length_feeling" required>
+            <option value="">请选择</option>
+            <option>偏短</option>
+            <option>刚好</option>
+            <option>偏长</option>
+            <option>未完成无法判断</option>
+          </select>
+        </label>
+        <label>Shop 最难懂的点
+          <textarea name="hardest_shop_point" placeholder="购买、刷新、锁定、价格、武器 / 道具区别等"></textarea>
+        </label>
+        <label>记住的角色或文本
+          <textarea name="remembered_character_or_text" placeholder="记录你记住的角色、道具、剧情或结算文本"></textarea>
+        </label>
+        <label>是否愿意再开一局
+          <select name="would_replay" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+            <option>不确定</option>
+          </select>
+        </label>
+        <label>最影响体验的问题
+          <textarea name="biggest_issue" placeholder="请尽量写具体复现步骤"></textarea>
+        </label>
+        <label>截图 / 录屏链接
+          <input name="screenshot_or_video_url" placeholder="可以填网盘、聊天记录链接，也可以留空">
+        </label>
+        <label>是否成功提交反馈
+          <select name="feedback_submission_success" required>
+            <option value="">请选择</option>
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <p class="hint">复制后请通过聊天、邮件或测试群发给测试组织者。感谢你帮我们看第一轮公开体验。</p>
+      <button type="button" id="copy-feedback">复制反馈内容</button>
+      <p id="copy-status" class="hint" role="status"></p>
+    </form>
+  </main>
+  <script>
+    const labels = {
+      player_code: "玩家代号",
+      first_time_player: "是否第一次玩《刀盾狗》",
+      device: "设备",
+      system: "系统",
+      browser: "浏览器",
+      developer_explanation: "是否有开发者解释",
+      can_open_page: "是否能打开页面",
+      can_start_game: "是否能成功开始游戏",
+      first_run_result: "第一局结果",
+      reached_wave: "到达波次",
+      understand_movement: "是否理解移动",
+      understand_auto_weapon: "是否理解自动武器",
+      understand_upgrade_choices: "是否理解升级三选一",
+      understand_shop: "是否理解 Shop",
+      found_feedback_entry: "是否找到反馈入口",
+      run_length_feeling: "10 波时长感受",
+      hardest_shop_point: "Shop 最难懂的点",
+      remembered_character_or_text: "记住的角色或文本",
+      would_replay: "是否愿意再开一局",
+      biggest_issue: "最影响体验的问题",
+      screenshot_or_video_url: "截图 / 录屏链接",
+      feedback_submission_success: "是否成功提交反馈"
+    };
+
+    const form = document.querySelector("#feedback-form");
+    const status = document.querySelector("#copy-status");
+    const copyButton = document.querySelector("#copy-feedback");
+
+    copyButton.addEventListener("click", async () => {
+      const data = new FormData(form);
+      const lines = ["刀盾狗 P5 Public Alpha 反馈", ""];
+      for (const [key, value] of data.entries()) {
+        const text = String(value).trim();
+        if (text !== "") {
+          lines.push(`${labels[key] || key}: ${text}`);
+        }
+      }
+      const output = lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(output);
+        status.textContent = "已复制。请把反馈内容发给测试组织者。";
+      } catch (_error) {
+        status.textContent = "浏览器未允许自动复制。请手动选择并复制页面内容。";
+      }
+    });
+  </script>
+</body>
+</html>
