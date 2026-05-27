@@ -1,0 +1,45 @@
+name: Publish P5 Web Package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-gh-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download clean package release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RELEASE_TAG}" ]; then
+            RELEASE_TAG="v0.9.1-p5-public-alpha-candidate"
+          fi
+          mkdir -p package site
+          gh release download "${RELEASE_TAG}" --repo "${REPO}" --pattern "daodun-p5-github-pages-clean.zip" --dir package
+          unzip -q package/daodun-p5-github-pages-clean.zip -d site
+          test -f site/index.html
+          test -f site/index.wasm
+          test -f site/index.pck
+
+      - name: Publish gh-pages branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd site
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b gh-pages
+          git add .
+          git commit -m "Deploy P5 Public Alpha clean build"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -f origin gh-pages
